@@ -56,14 +56,12 @@ class OdooTime {
     return '${delta.inDays} d ago';
   }
 
-  /// A calendar day the way a jangad is spoken of: "23 Nov", with the year
-  /// only when it is not this year.
-  static String dayMonth(DateTime? value, {DateTime? now}) {
+  /// A full calendar date, always with the year: "23 Nov 2026".
+  static String dayMonth(DateTime? value) {
     if (value == null) return '';
     const months = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun',
         'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
-    final year = (now ?? DateTime.now()).year == value.year ? '' : ' ${value.year}';
-    return '${value.day} ${months[value.month - 1]}$year';
+    return '${value.day} ${months[value.month - 1]} ${value.year}';
   }
 
   static String duration(Duration d) {

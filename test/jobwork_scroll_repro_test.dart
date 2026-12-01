@@ -78,7 +78,7 @@ void main() {
     await tester.pump(const Duration(milliseconds: 300));
     expect(find.text('HO/IN/01106'), findsOneWidget, reason: 'oldest waiting receipt follows the strips');
     // Every waiting card says its scheduled day (28 Nov for receipt 01106).
-    expect(find.textContaining('28 Nov'), findsWidgets, reason: 'the card shows its date');
+    expect(find.textContaining('28 Nov 2026'), findsWidgets, reason: 'the card shows its date');
 
     // The far end is reachable too.
     await tester.drag(list, const Offset(0, -4000), warnIfMissed: false);

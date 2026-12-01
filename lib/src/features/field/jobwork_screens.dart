@@ -312,7 +312,6 @@ class _JobCard extends StatelessWidget {
         ? ('In ${dept.name}', ChipKind.blocked)
         : ('READY', ChipKind.synced);
     final figures = [
-      if (doc.scheduledDate != null) OdooTime.dayMonth(doc.scheduledDate),
       if (doc.items.isNotEmpty) '${doc.items.length} line${doc.items.length == 1 ? '' : 's'}',
       if (doc.items.isNotEmpty) '${Fig.pcs(doc.totalPcs)} pcs',
       if (doc.items.isNotEmpty) '${Fig.ct(doc.totalCarats)} ct',
@@ -343,9 +342,24 @@ class _JobCard extends StatelessWidget {
             const SizedBox(height: 5),
             Text(figures, style: NeuText.data(c.inkMuted, size: 12)),
           ],
-          if (services.isNotEmpty) ...[
+          if (services.isNotEmpty || doc.scheduledDate != null) ...[
             const SizedBox(height: 9),
-            Wrap(spacing: 6, runSpacing: 6, children: [for (final s in services) InsetTag(s.name)]),
+            Row(
+              crossAxisAlignment: CrossAxisAlignment.end,
+              children: [
+                Expanded(
+                  child: services.isEmpty
+                      ? const SizedBox.shrink()
+                      : Wrap(spacing: 6, runSpacing: 6, children: [for (final s in services) InsetTag(s.name)]),
+                ),
+                if (doc.scheduledDate != null) ...[
+                  const SizedBox(width: 8),
+                  // The jangad's day, where a ledger keeps its date: the
+                  // bottom-right corner of the entry.
+                  Text(OdooTime.dayMonth(doc.scheduledDate), style: NeuText.data(c.inkMuted, size: 12)),
+                ],
+              ],
+            ),
           ],
         ],
       ),

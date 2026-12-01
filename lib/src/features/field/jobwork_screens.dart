@@ -312,6 +312,7 @@ class _JobCard extends StatelessWidget {
         ? ('In ${dept.name}', ChipKind.blocked)
         : ('READY', ChipKind.synced);
     final figures = [
+      if (doc.scheduledDate != null) OdooTime.dayMonth(doc.scheduledDate),
       if (doc.items.isNotEmpty) '${doc.items.length} line${doc.items.length == 1 ? '' : 's'}',
       if (doc.items.isNotEmpty) '${Fig.pcs(doc.totalPcs)} pcs',
       if (doc.items.isNotEmpty) '${Fig.ct(doc.totalCarats)} ct',
